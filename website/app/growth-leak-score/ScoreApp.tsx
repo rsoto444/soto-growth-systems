@@ -19,6 +19,7 @@ export default function ScoreApp({ bookingUrl }: { bookingUrl: string }) {
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   // A personal link from the prospecting console carries ?p=<token>, so the
   // finished score can be attached to that prospect (see /api/lead).
+  const [errorText, setErrorText] = useState("");
   const [prospectRef, setProspectRef] = useState("");
   useEffect(() => {
     setProspectRef(new URLSearchParams(window.location.search).get("p") ?? "");
@@ -86,10 +87,17 @@ export default function ScoreApp({ bookingUrl }: { bookingUrl: string }) {
             : {}),
         }),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      if (!res.ok) {
+        // A 400 carries a plain sentence naming what is missing; show it.
+        const body = res.status === 400 ? await res.json().catch(() => null) : null;
+        setErrorText(typeof body?.error === "string" ? body.error : "");
+        setStatus("error");
+        return;
+      }
       setStatus("idle");
       go("results");
     } catch {
+      setErrorText("");
       setStatus("error");
     }
   }
@@ -179,8 +187,9 @@ export default function ScoreApp({ bookingUrl }: { bookingUrl: string }) {
               <div className="sgsx-field"><label htmlFor="gl-email">Business email</label><input id="gl-email" name="email" type="email" autoComplete="email" required /></div>
               <div className="sgsx-field"><label htmlFor="gl-company">Company</label><input id="gl-company" name="company_name" type="text" autoComplete="organization" required /></div>
               <div className="sgsx-field">
-                <label htmlFor="gl-phone">Phone <span className="sgsx-opt">(optional)</span></label>
-                <input id="gl-phone" name="phone" type="tel" autoComplete="tel" />
+                <label htmlFor="gl-phone">Phone</label>
+                <input id="gl-phone" name="phone" type="tel" autoComplete="tel" minLength={10} required />
+                <p className="sgs-note">We call this number about your request.</p>
               </div>
               <div className="sgsx-field sgsx-field--full">
                 <div className="sgsx-check sgsx-check--sms">
@@ -200,7 +209,7 @@ export default function ScoreApp({ bookingUrl }: { bookingUrl: string }) {
               <button type="button" className="sgs-btn sgs-btn--ghost" onClick={() => { setStep(LEAKS.length - 1); go("quiz"); }}>← Back</button>
               <button type="submit" className="sgs-btn sgs-btn--primary" disabled={status === "sending"}>{status === "sending" ? "Scoring…" : "Show my score →"}</button>
             </div>
-            {status === "error" && <p role="alert" className="sgsx-error">We couldn’t save that yet. Please check your details and try again.</p>}
+            {status === "error" && <p role="alert" className="sgsx-error">{errorText || "We couldn’t save that yet. Please check your details and try again."}</p>}
           </form>
         </div>
       </section>

@@ -19,3 +19,6 @@ __pycache__/
 # off-page skill: cached DataForSEO responses and cost log
 offpage/*/raw/
 offpage/*/cost-log.csv
+
+# TypeScript incremental build cache
+tsconfig.tsbuildinfo

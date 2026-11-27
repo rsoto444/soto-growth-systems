@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { site } from "@/lib/site.config";
 import { SMS_CONSENT_TEXT } from "@/lib/enquiry-form";
+import { buildSummary, checkLead, trimPayload } from "@/lib/lead";
 
 // Every form on this site posts here; this forwards the lead to the SGS
 // GoHighLevel inbound webhook (LEAD_WEBHOOK_URL). Until the webhook is set,
@@ -9,16 +10,22 @@ import { SMS_CONSENT_TEXT } from "@/lib/enquiry-form";
 // score; every other form posts normally and lands on /thank-you/.
 export async function POST(request: Request) {
   const isJson = (request.headers.get("content-type") ?? "").includes("application/json");
-  const payload: Record<string, unknown> = isJson ? await request.json() : Object.fromEntries((await request.formData()).entries());
+  const payload: Record<string, unknown> = trimPayload(isJson ? await request.json() : Object.fromEntries((await request.formData()).entries()));
   const done = () => (isJson ? NextResponse.json({ ok: true }) : NextResponse.redirect(new URL("/thank-you/", request.url), 303));
 
   // Spam trap: a hidden "fax_number_2" field people never see. Bot posts, and
   // posts with no usable email, get the normal thank-you page but go nowhere.
-  const trap = String(payload.fax_number_2 ?? "").trim();
   const email = String(payload.email ?? "").trim();
-  if (trap) return done();
+  const check = checkLead(payload);
+  if (!check.ok && check.reason === "honeypot") return done();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return isJson ? NextResponse.json({ ok: false, error: "A valid email is required." }, { status: 400 }) : done();
+  }
+  // Required fields. The General Enquiry form enforces them in the browser, so
+  // only bots and scripts land here: quiet thank-you, nothing forwarded. The
+  // score form gets a plain sentence it shows to the person.
+  if (!check.ok) {
+    return payload.form === "growth_leak_score" ? NextResponse.json({ ok: false, error: check.message }, { status: 400 }) : done();
   }
   delete payload.fax_number_2;
 
@@ -42,10 +49,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Lead webhook not connected. Set LEAD_WEBHOOK_URL." }, { status: 503 });
   }
 
+  const page = request.headers.get("referer") ?? "";
   const res = await fetch(site.leadWebhook, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...payload, source: "website", page: request.headers.get("referer") ?? "" }),
+    body: JSON.stringify({ ...payload, ...buildSummary(payload, page, new Date().toISOString()), source: "website", page }),
   });
   if (!res.ok) {
     return NextResponse.json({ ok: false, error: `Webhook responded ${res.status}` }, { status: 502 });
