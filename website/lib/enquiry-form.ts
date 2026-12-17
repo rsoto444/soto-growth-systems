@@ -18,6 +18,7 @@ const options = (list: string[]) =>
 export const enquiryFormHtml = `
 <form class="sgsx-form" action="/api/lead/" method="post">
   <input type="hidden" name="form" value="general_enquiry">
+  <input type="hidden" name="fs_e" value="">
   <div class="sgsx-trap" aria-hidden="true"><label for="fax_number_2">Fax number</label><input type="text" id="fax_number_2" name="fax_number_2" tabindex="-1" autocomplete="off"></div>
   <div class="sgsx-form-grid">
     <div class="sgsx-field"><label for="ef-name">Name</label><input id="ef-name" name="name" type="text" autocomplete="name" required></div>
@@ -35,4 +36,5 @@ export const enquiryFormHtml = `
   </div>
   <div class="sgsx-check"><input id="ef-privacy" name="privacy_consent" type="checkbox" value="yes" required><label for="ef-privacy">I agree to the <a href="/privacy-policy/">Privacy Policy</a></label></div>
   <button type="submit" class="sgs-btn sgs-btn--primary">Send Enquiry</button>
-</form>`;
+</form>
+<script>(function(){var s=document.currentScript,f=s&&s.previousElementSibling,t=performance.now();if(f&&f.elements&&f.elements.fs_e)f.addEventListener("submit",function(){f.elements.fs_e.value=String(Math.round(performance.now()-t));});})();</script>`;

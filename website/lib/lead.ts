@@ -75,7 +75,7 @@ const LABELS: [string, string][] = [
 const SHOWN_FIRST = new Set(LABELS.map(([k]) => k));
 // Never in the summary: raw blobs, legal wording, internal tokens, plumbing.
 const SKIP = new Set([
-  "form", "page", "source", "summary", "summary_html", "fax_number_2",
+  "form", "page", "source", "summary", "summary_html", "fax_number_2", "fs_e",
   "growth_leak_detail", "sms_consent_text", "prospect_ref",
 ]);
 
