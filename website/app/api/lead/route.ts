@@ -3,6 +3,7 @@ import { site } from "@/lib/site.config";
 import { SMS_CONSENT_TEXT } from "@/lib/enquiry-form";
 import { buildSummary, checkLead, trimPayload } from "@/lib/lead";
 import { checkSpam, fingerprint, RecentTracker, tooFast, type LeadFields } from "@/lib/spam";
+import { emailBlockedSubmission } from "@/lib/spam-alert";
 
 // Spam never reaches GoHighLevel. A dropped enquiry still gets the normal
 // thank-you page, so the sender learns nothing, and is written to the log
@@ -15,6 +16,7 @@ const text = (v: unknown) => (typeof v === "string" ? v : "");
 async function logDrop(reason: string, f: LeadFields, form: unknown, ip: string, page: string) {
   const entry = { dropped: reason, form: text(form), ...f, message: (f.message ?? "").slice(0, 600), page, ip, at: new Date().toISOString() };
   console.warn("[lead-dropped]", JSON.stringify(entry));
+  await emailBlockedSubmission("sotogrowthsystems.com", reason, entry);
   const hook = process.env.SPAM_LOG_WEBHOOK_URL;
   if (!hook) return;
   try {
