@@ -148,14 +148,15 @@ CHANGES = [
     ("contact", "<p>No. All meetings are held on Zoom.</p>", "<p>Yes, in Utah County and Salt Lake County. Everywhere else, meetings are held on Google Meet.</p>", "In-person meetings, owner approved 29 September 2026"),
     ("contact", "does not publish a street address or phone number.", "does not publish a street address.", "Phone is now published, owner approved 29 September 2026"),
     ("terms-of-use", '<h1 class="sgs-h1">Terms of Use</h1>', '<h1 class="sgs-h1">Terms &amp; Conditions of Use</h1>', "Heading for texting registration, owner asked 28 December 2026"),
+    ("privacy-policy", 'may contact you by email, phone, text message, or other', 'may contact you by email, phone, text message (if you have opted in), or other', "Texts go only to people who opted in, owner approved 28 December 2026"),
     ("privacy-policy",
      "Last updated: June 3, 2026",
-     "Last updated: September 28, 2026",
-     "SMS section added; owner approved the new date"),
+     "Last updated: December 28, 2026",
+     "SMS wording updated; owner approved the new date 28 December 2026"),
     ("terms-of-use",
      "Last updated: June 3, 2026",
-     "Last updated: September 28, 2026",
-     "SMS section added; owner approved the new date"),
+     "Last updated: December 28, 2026",
+     "SMS wording updated; owner approved the new date 28 December 2026"),
 ]
 
 
