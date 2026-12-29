@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import JsonLd from "./_components/JsonLd";
+import GoogleAnalytics from "./_components/GoogleAnalytics";
 import { businessSchema, founderSchema } from "@/lib/seo";
 import { site } from "@/lib/site.config";
 import "./globals.css";
@@ -24,6 +25,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <style dangerouslySetInnerHTML={{ __html: fontCss }} />
         {/* SGS rank tracker: page views only (path, referrer, screen width), no cookies. */}
         <script defer src="https://sgs-rank-tracker.vercel.app/t.js" data-site="-UT66iPIFrb1"></script>
+        {/* GA4: production hosts only. Measurement ID G-H0L5JTRNLM. */}
+        <GoogleAnalytics />
       </head>
       <body>
         <JsonLd data={[businessSchema, founderSchema]} />
