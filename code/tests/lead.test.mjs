@@ -2,6 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { trimPayload, checkLead, buildSummary, escapeHtml } from "../../website/lib/lead.ts";
+import { applySmsConsent, SMS_INFORMATIONAL_CONSENT_TEXT, SMS_MARKETING_CONSENT_TEXT } from "../../website/lib/sms-consent.ts";
 
 const good = () => ({
   form: "general_enquiry",
@@ -40,9 +41,30 @@ test("honeypot fails", () => {
   assert.equal(r.ok, false);
   assert.equal(r.reason, "honeypot");
 });
-test("unticked SMS box still passes", () => {
+test("unticked SMS boxes still pass", () => {
   assert.equal(checkLead({ ...good(), sms_consent: "no" }).ok, true);
+  assert.equal(checkLead({ ...good(), sms_informational_consent: "no", sms_marketing_consent: "no" }).ok, true);
   assert.equal(checkLead(good()).ok, true);
+});
+test("SMS consents are recorded separately and neither is required", () => {
+  const none = applySmsConsent(good(), "t");
+  assert.equal(none.sms_informational_consent, "no");
+  assert.equal(none.sms_marketing_consent, "no");
+  assert.equal(none.sms_consent, "no");
+  assert.equal(none.sms_informational_consent_text, "");
+  assert.equal(none.sms_marketing_consent_text, "");
+  const info = applySmsConsent({ ...good(), sms_informational_consent: "yes" }, "t");
+  assert.equal(info.sms_informational_consent, "yes");
+  assert.equal(info.sms_marketing_consent, "no");
+  assert.equal(info.sms_consent, "no");
+  assert.equal(info.sms_informational_consent_text, SMS_INFORMATIONAL_CONSENT_TEXT);
+  const both = applySmsConsent({ ...good(), sms_informational_consent: "yes", sms_marketing_consent: "yes" }, "t");
+  assert.equal(both.sms_informational_consent, "yes");
+  assert.equal(both.sms_marketing_consent, "yes");
+  assert.equal(both.sms_consent, "yes");
+  assert.equal(both.sms_marketing_consent_text, SMS_MARKETING_CONSENT_TEXT);
+  assert.match(both.sms_consent_text, /informational text messages/);
+  assert.match(both.sms_consent_text, /marketing text messages/);
 });
 test("trimPayload trims strings and keeps other values", () => {
   const r = trimPayload({ a: "  x ", b: 5, c: [1] });
@@ -67,14 +89,15 @@ test("score form: missing company and privacy named", () => {
 });
 
 test("summary has every field, ISO time, and skips consent wording", () => {
-  const p = { ...good(), sms_consent: "no", sms_consent_text: "LEGAL WORDING", sms_consent_at: "" };
+  const p = { ...good(), sms_consent: "no", sms_consent_text: "LEGAL WORDING", sms_consent_at: "", sms_informational_consent: "yes", sms_informational_consent_text: "INFO WORDING", sms_informational_consent_at: "t", sms_marketing_consent: "no", sms_marketing_consent_text: "", sms_marketing_consent_at: "" };
   const { summary } = buildSummary(p, "https://x.test/contact/", "2026-11-27T10:00:00.000Z");
   for (const line of [
     "Name: Ana Diaz", "Email: ana@example.com", "Phone: (801) 555-0100", "Company: Diaz Roofing", "Website: diazroofing.com",
     "Annual revenue: $1M–$5M", "How can we help: Implementation options", "Biggest growth constraint: Leads go cold after the first call.",
-    "SMS consent: no", "Form: general_enquiry", "Page: https://x.test/contact/", "Submitted: 2026-11-27T10:00:00.000Z",
+    "SMS consent: no", "Informational SMS consent: yes", "Marketing SMS consent: no", "Form: general_enquiry", "Page: https://x.test/contact/", "Submitted: 2026-11-27T10:00:00.000Z",
   ]) assert.ok(summary.split("\n").includes(line), `missing line: ${line}`);
   assert.ok(!summary.includes("LEGAL WORDING"));
+  assert.ok(!summary.includes("INFO WORDING"));
 });
 test("score summary has score, label and answers, not the internal token", () => {
   const p = { ...score(), growth_leak_score: 42, growth_leak_label: "Leaking", growth_leak_top: "1. A\n2. B", growth_leak_answers: "RAW BLOB", prospect_ref: "tok" };

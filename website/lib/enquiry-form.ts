@@ -1,16 +1,20 @@
-// The General Enquiry form on /contact/, built to the field list the owner
-// wrote on the WordPress page. Plain HTML: it posts to /api/lead with no
-// JavaScript, which forwards it to GoHighLevel.
+// The General Enquiry form on /contact/ and the service pages, built to the
+// field list the owner wrote on the WordPress page. Plain HTML: it posts to
+// /api/lead with no JavaScript, which forwards it to GoHighLevel.
 //
-// SMS consent (toll-free verification, 28 September 2026): unchecked, never
-// required, directly under Phone. The label is the owner's exact wording -
-// never edit it. /api/lead turns a missing box into sms_consent = "no".
-export const SMS_CONSENT_TEXT =
-  "I agree to receive marketing and informational text messages from Soto Growth Systems at the phone number provided. Consent is not a condition of purchase. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out or HELP for help. See our Privacy Policy and Terms of Use.";
+// SMS consent (Twilio 10DLC, 30 December 2026): two separate optional boxes,
+// both unchecked and never required, directly under Phone. Informational and
+// marketing texts need their own agreement. /api/lead turns a missing box
+// into "no" and keeps the existing sms_consent fields for GoHighLevel.
+export { SMS_INFORMATIONAL_CONSENT_TEXT, SMS_MARKETING_CONSENT_TEXT } from "./sms-consent";
+import { SMS_INFORMATIONAL_CONSENT_TEXT, SMS_MARKETING_CONSENT_TEXT } from "./sms-consent";
 
-const smsLabel = SMS_CONSENT_TEXT
-  .replace("Privacy Policy", '<a href="/privacy-policy/">Privacy Policy</a>')
-  .replace("Terms of Use", '<a href="/terms-of-use/">Terms of Use</a>');
+const policyLinks =
+  ' See our <a href="/privacy-policy/">Privacy Policy</a> and <a href="/terms-of-use/">Terms of Use</a>.';
+
+const smsChecks = `
+      <div class="sgsx-check sgsx-check--sms"><input id="ef-sms-informational" name="sms_informational_consent" type="checkbox" value="yes"><label for="ef-sms-informational">${SMS_INFORMATIONAL_CONSENT_TEXT}${policyLinks}</label></div>
+      <div class="sgsx-check sgsx-check--sms"><input id="ef-sms-marketing" name="sms_marketing_consent" type="checkbox" value="yes"><label for="ef-sms-marketing">${SMS_MARKETING_CONSENT_TEXT}${policyLinks}</label></div>`;
 
 const options = (list: string[]) =>
   ['<option value="" disabled selected>Select one</option>', ...list.map((o) => `<option>${o}</option>`)].join("");
@@ -27,7 +31,7 @@ export const enquiryFormHtml = `
     <div class="sgsx-field"><label for="ef-website">Website</label><input id="ef-website" name="website" type="text" inputmode="url" autocomplete="url" required></div>
     <div class="sgsx-field sgsx-field--full">
       <label for="ef-phone">Phone</label><input id="ef-phone" name="phone" type="tel" autocomplete="tel" minlength="10" required>
-      <div class="sgsx-check sgsx-check--sms"><input id="ef-sms" name="sms_consent" type="checkbox" value="yes"><label for="ef-sms">${smsLabel}</label></div>
+      ${smsChecks}
       <p class="sgs-note">We call this number about your request.</p>
     </div>
     <div class="sgsx-field"><label for="ef-revenue">Annual revenue range</label><select id="ef-revenue" name="revenue_range" required>${options(["Under $500K", "$500K–$1M", "$1M–$5M", "$5M–$10M", "Over $10M"])}</select></div>

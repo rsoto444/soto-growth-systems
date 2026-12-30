@@ -1,5 +1,6 @@
-// Pure helpers for /api/lead: trimming, required-field checks and the readable
-// summary sent to GoHighLevel. No I/O, so it can be tested with plain Node.
+// Pure helpers for /api/lead: trimming, required-field checks, SMS consent
+// proof, and the readable summary sent to GoHighLevel. No I/O, so it can be
+// tested with plain Node.
 export type Payload = Record<string, unknown>;
 
 export type LeadCheck =
@@ -71,12 +72,17 @@ const LABELS: [string, string][] = [
   ["privacy_consent", "Privacy consent"],
   ["sms_consent", "SMS consent"],
   ["sms_consent_at", "SMS consent time"],
+  ["sms_informational_consent", "Informational SMS consent"],
+  ["sms_informational_consent_at", "Informational SMS consent time"],
+  ["sms_marketing_consent", "Marketing SMS consent"],
+  ["sms_marketing_consent_at", "Marketing SMS consent time"],
 ];
 const SHOWN_FIRST = new Set(LABELS.map(([k]) => k));
 // Never in the summary: raw blobs, legal wording, internal tokens, plumbing.
 const SKIP = new Set([
   "form", "page", "source", "summary", "summary_html", "fax_number_2", "fs_e",
-  "growth_leak_detail", "sms_consent_text", "prospect_ref",
+  "growth_leak_detail", "sms_consent_text", "sms_informational_consent_text",
+  "sms_marketing_consent_text", "prospect_ref",
 ]);
 
 export function escapeHtml(s: string): string {

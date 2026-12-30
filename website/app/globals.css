@@ -391,6 +391,7 @@ h1,h2,h3,h4,h5,h6{
 .sgsx-check input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:#2563EB}
 .sgsx-check label{font-size:.9375rem;line-height:1.55;color:#334155}
 .sgsx-check--sms{margin:10px 0 0}
+.sgsx-check--sms + .sgsx-check--sms{margin-top:8px}
 .sgsx-check--sms label{font-size:.875rem;color:#475569}
 .sgsx-form button{border:none;cursor:pointer;font-family:inherit}
 .sgsx-trap{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
