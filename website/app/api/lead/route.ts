@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { site } from "@/lib/site.config";
-import { SMS_CONSENT_TEXT } from "@/lib/enquiry-form";
 import { buildSummary, checkLead, trimPayload } from "@/lib/lead";
+import { applySmsConsent } from "@/lib/sms-consent";
 import { checkSpam, fingerprint, RecentTracker, tooFast, type LeadFields } from "@/lib/spam";
 import { emailBlockedSubmission } from "@/lib/spam-alert";
 
@@ -81,15 +81,10 @@ export async function POST(request: Request) {
     return done();
   }
 
-  // SMS consent proof for forms with the SMS box: an unticked box sends
+  // SMS consent proof for forms with the SMS boxes: an unticked box sends
   // nothing, so record "no". Keep the exact wording and time with every lead.
   if (payload.form === "general_enquiry" || payload.form === "growth_leak_score") {
-    const smsConsent = payload.sms_consent === "yes" ? "yes" : "no";
-    Object.assign(payload, {
-      sms_consent: smsConsent,
-      sms_consent_text: smsConsent === "yes" ? SMS_CONSENT_TEXT : "",
-      sms_consent_at: smsConsent === "yes" ? new Date().toISOString() : "",
-    });
+    Object.assign(payload, applySmsConsent(payload));
   }
 
   // Personal score links from the prospecting console: keep the structured

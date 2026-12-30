@@ -5,7 +5,7 @@
 // The score is only shown after the details reach GoHighLevel via /api/lead.
 import { useEffect, useMemo, useState } from "react";
 import { LEAKS, overallScore, rankLeaks, scoreBand } from "@/lib/growth-leak";
-import { SMS_CONSENT_TEXT } from "@/lib/enquiry-form";
+import { SMS_INFORMATIONAL_CONSENT_TEXT, SMS_MARKETING_CONSENT_TEXT } from "@/lib/sms-consent";
 
 const STORE = "sgs-growth-leak-answers";
 const blank = () => Array(LEAKS.length).fill(-1) as number[];
@@ -193,9 +193,15 @@ export default function ScoreApp({ bookingUrl }: { bookingUrl: string }) {
               </div>
               <div className="sgsx-field sgsx-field--full">
                 <div className="sgsx-check sgsx-check--sms">
-                  <input id="gl-sms" name="sms_consent" type="checkbox" value="yes" />
-                  <label htmlFor="gl-sms">
-                    {SMS_CONSENT_TEXT.replace(" See our Privacy Policy and Terms of Use.", "")} See our <a href="/privacy-policy/">Privacy Policy</a> and <a href="/terms-of-use/">Terms of Use</a>.
+                  <input id="gl-sms-informational" name="sms_informational_consent" type="checkbox" value="yes" />
+                  <label htmlFor="gl-sms-informational">
+                    {SMS_INFORMATIONAL_CONSENT_TEXT} See our <a href="/privacy-policy/">Privacy Policy</a> and <a href="/terms-of-use/">Terms of Use</a>.
+                  </label>
+                </div>
+                <div className="sgsx-check sgsx-check--sms">
+                  <input id="gl-sms-marketing" name="sms_marketing_consent" type="checkbox" value="yes" />
+                  <label htmlFor="gl-sms-marketing">
+                    {SMS_MARKETING_CONSENT_TEXT} See our <a href="/privacy-policy/">Privacy Policy</a> and <a href="/terms-of-use/">Terms of Use</a>.
                   </label>
                 </div>
               </div>
