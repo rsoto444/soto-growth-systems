@@ -12,14 +12,12 @@ ROOT = Path(__file__).resolve().parent.parent
 HOME_ID = "6"  # the page WordPress served at "/"
 OUT = ROOT / "website" / "lib" / "wp-pages.json"
 
-# The SGS Strategy Call calendar (GoHighLevel, SGS sub-account), replacing
-# Calendly on every page (owner, 28 September 2026). Neutral address; the
-# owner's link used the Provo-branded white-label domain for the same calendar.
-BOOKING_ID = "sYr1vrezeCL4qO8ts0wo"
-BOOKING_URL = f"https://api.leadconnectorhq.com/widget/booking/{BOOKING_ID}"
+# Public strategy-call booking page on Soto Growth OS (31 December 2026).
+# Growth OS sends CSP frame-ancestors 'none', so Calendly embeds become a link.
+BOOKING_URL = "https://app.sotogrowthsystems.com/book/strategy-call"
 CALENDLY = "https://calendly.com/rsoto443/30min"
 CALENDLY_EMBED = '<div class="calendly-inline-widget" data-url="https://calendly.com/rsoto443/30min" style="min-width:320px;height:750px;min-height:750px;width:100%;"></div>'
-BOOKING_EMBED = f'<iframe src="{BOOKING_URL}" id="{BOOKING_ID}_embed" title="Book a Growth Strategy Call" scrolling="no" style="width:100%;min-height:750px;border:none;overflow:hidden;"></iframe>'
+BOOKING_EMBED = f'<div class="sgs-btns"><a class="sgs-btn sgs-btn--primary" target="_blank" rel="noopener" href="{BOOKING_URL}">Open Scheduler in a New Tab</a></div>'
 
 # Audit fixes approved by the owner on 29 September 2026: titles and meta
 # descriptions (None keeps the WordPress description). Body copy is untouched.
@@ -198,10 +196,10 @@ def main(xml_path):
         seo_desc = meta.get("rank_math_description") or meta.get("XAGIO_SEO_DESCRIPTION") or ""
 
         content = re.sub(r"<!-- /?wp:html -->", "", content).strip()
-        # GoHighLevel embeds (the checklist form, and the booking calendar that
-        # replaces Calendly) need form_embed.js, added by the page component.
+        # The Resources checklist form is a GoHighLevel embed and needs
+        # form_embed.js, added by the page component. Booking no longer embeds.
         needs = []
-        if "form_embed.js" in content or CALENDLY_EMBED in content:
+        if "form_embed.js" in content:
             needs.append("ghl-form")
         # Loader scripts are added by the page component; JSON-LD stays in place.
         content = re.sub(r"<script(?![^>]*application/ld\+json)[^>]*>\s*</script>", "", content)

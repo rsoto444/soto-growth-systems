@@ -11,9 +11,10 @@ export const site = {
   // GoHighLevel inbound webhook (SGS sub-account). Never in code: set
   // LEAD_WEBHOOK_URL in website/.env.local and in Vercel.
   leadWebhook: (process.env.LEAD_WEBHOOK_URL ?? null) as string | null,
-  // Booking calendar shown on /thank-you/: "SGS Strategy Call" (GoHighLevel,
-  // SGS sub-account, 30 min, Google Meet). Replaced Calendly on 28 September 2026.
-  bookingUrl: "https://api.leadconnectorhq.com/widget/booking/sYr1vrezeCL4qO8ts0wo",
+  // Public strategy-call booking page on Soto Growth OS. Replaced the
+  // GoHighLevel calendar on 31 December 2026. The Growth OS page sends
+  // CSP frame-ancestors 'none', so the site links out instead of embedding.
+  bookingUrl: "https://app.sotogrowthsystems.com/book/strategy-call",
   scoreUrl: "/growth-leak-score/",
   nav: [
     { label: "Home", href: "/" },
