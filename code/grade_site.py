@@ -81,7 +81,7 @@ def grade(url, h, all_titles, perf):
     links = re.findall(r'<a[^>]*href="(/[^"#]*)[^"]*"[^>]*>(.*?)</a>', main, re.S)
     if not 3 <= len({l for l, _ in links}) and not islegal: f.add("onpage:6:0")
     if any(re.fullmatch(r"\s*(click here|read more|learn more|here)\s*", H.unescape(re.sub("<[^>]+>", "", a)), re.I) for _, a in links): f.add("onpage:6:1")
-    money = ("/book-a-strategy-call/", "/growth-leak-assessment/", "/implementation-options/", "widget/booking")
+    money = ("/book-a-strategy-call/", "/growth-leak-assessment/", "/implementation-options/", "app.sotogrowthsystems.com/book/strategy-call")
     if not islegal and not any(x in main for x in money): f.add("onpage:6:2")
     if isoffer and "/implementation-options/" not in main and "/soto-growth-os/" not in main: f.add("onpage:6:3")
     if "/book-assessment/" in main: f.add("onpage:6:4")
