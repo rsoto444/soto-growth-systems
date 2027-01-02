@@ -35,7 +35,7 @@ SEO_META = {
     'privacy-policy': ('Privacy Policy and SMS Messaging | Soto Growth Systems', 'Privacy policy for Soto Growth Systems: how we collect, use and protect information from this website, booking forms, contact forms and text messages.'),
     'terms-of-use': ('Terms & Conditions of Use and SMS Program Terms | Soto Growth Systems', None),
     'resources': ('Growth Leaks Checklist and Resources | Soto Growth Systems', 'Get the 10 Growth Leaks Checklist and practical tools to improve lead capture, follow-up, CRM use, KPI visibility and owner bottlenecks in your business.'),
-    'soto-growth-os': ('Soto Growth OS™: A Predictable Growth Operating System', 'The Soto Growth OS™ is a growth operating system for established owner-led businesses that want better visibility, stronger execution and less owner load.'),
+    'soto-growth-os': ('Soto Growth OS™: From Growth Leaks to a Clear Roadmap', 'See how Soto Growth Systems diagnoses growth leaks and designs a roadmap for owner-led service businesses. Start with the free Growth Leak Score.'),
 }
 
 # New addresses (old address -> new), each with a permanent redirect in
@@ -155,6 +155,11 @@ CHANGES = [
      "Last updated: June 3, 2026",
      "Last updated: December 30, 2026",
      "SMS wording updated; owner approved the new date 28 December 2026"),
+    ('soto-growth-os', 'The Soto Growth OS™ is a practical growth operating system for established owner-led businesses that need better visibility, stronger execution, and less dependence on the owner.', 'The Soto Growth OS™ is how Soto Growth Systems diagnoses growth leaks in established owner-led service businesses and designs a roadmap to fix them. It connects how leads come in, how your team follows up, which numbers you watch, and who owns each step. Start with the free Growth Leak Score to see where your business may be losing ground.', 'Approved page wording, 2 January 2027'),
+    ('soto-growth-os', 'Begin with the free Growth Leak Assessment', 'Begin with the free Growth Leak Score', 'Approved page wording, 2 January 2027'),
+    ('soto-growth-os', '<a\n            class="sgs-home-button sgs-home-primary"\n            href="/growth-leak-score/"\n            target="_blank"\n            rel="noopener"\n          >\n            Take the Free Assessment\n          </a>', '<a\n            class="sgs-home-button sgs-home-primary"\n            href="/growth-leak-score/"\n            target="_blank"\n            rel="noopener"\n          >\n            Take the Free Growth Leak Score\n          </a>', 'Approved page wording, 2 January 2027'),
+    ('soto-growth-os', '<a\n            class="sgs-home-button sgs-home-secondary"\n            href="https://app.sotogrowthsystems.com/book/strategy-call"\n            target="_blank"\n            rel="noopener"\n          >\n            Book a Growth Leak Assessment\n          </a>', '<a\n            class="sgs-home-button sgs-home-secondary"\n            href="https://app.sotogrowthsystems.com/book/strategy-call"\n            target="_blank"\n            rel="noopener"\n          >\n            Book a Growth Strategy Call\n          </a>', 'Approved page wording, 2 January 2027'),
+    ('soto-growth-os', '<a\n          class="sgs-home-button sgs-home-white-button"\n          href="/growth-leak-score/"\n          target="_blank"\n          rel="noopener"\n        >\n          Take the Free Assessment\n        </a>', '<a\n          class="sgs-home-button sgs-home-white-button"\n          href="/growth-leak-score/"\n          target="_blank"\n          rel="noopener"\n        >\n          Take the Free Growth Leak Score\n        </a>', 'Approved page wording, 2 January 2027'),
 ]
 
 
