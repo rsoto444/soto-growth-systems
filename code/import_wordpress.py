@@ -22,8 +22,8 @@ BOOKING_EMBED = f'<div class="sgs-btns"><a class="sgs-btn sgs-btn--primary" targ
 # Audit fixes approved by the owner on 29 September 2026: titles and meta
 # descriptions (None keeps the WordPress description). Body copy is untouched.
 SEO_META = {
-    '': ('Find and Fix Your Growth Leaks | Soto Growth Systems', 'Growth leaks are the gaps in follow-up, sales process, CRM use and KPIs that cost owner-led businesses revenue. Find yours with the free Growth Leak Score.'),
-    'about-rich': ('Rich Soto: Founder of Soto Growth Systems, Provo, Utah', 'Rich Soto founded Soto Growth Systems and has run Provo SEO Pros since 2001. See how he helps owner-led businesses find and fix the leaks that stall growth.'),
+    '': ('Find and Fix the Growth Leaks Costing Your Business Revenue | Soto Growth Systems', 'Growth leaks are the gaps in follow-up, sales process, CRM use and KPIs that cost owner-led businesses revenue. Find yours with the free Growth Leak Score.'),
+    'about-rich': ('Rich Soto: Founder of Soto Growth Systems, Provo, Utah', 'Rich Soto founded Soto Growth Systems. See how he helps owner-led businesses find and fix the leaks that stall growth.'),
     'book-a-strategy-call': ('Book a Free Growth Strategy Call | Soto Growth Systems', 'Book a free 30-minute growth strategy call with Soto Growth Systems to find where your business is losing revenue to broken growth systems. Pick a time.'),
     'contact': ('Contact Soto Growth Systems | Call, Email or Book a Call', 'Contact Soto Growth Systems in Provo, Utah. Call +1 833-854-0901, book a strategy call, take the free Growth Leak Score, or send a general enquiry.'),
     'fractional-growth-operator': ('Fractional COO Services for Owner-Led Businesses | SGS', 'Fractional COO services for owner-led businesses: we run your KPI reviews, pipeline checks and monthly reporting after the build. From $5,500 a month.'),
@@ -88,12 +88,8 @@ CHANGES = [
      "Owner set the price on 28 September 2026"),
     ("about-rich",
      "business growth systems.</p>",
-     "business growth systems.</p><p>Rich founded <a href=\"https://provoseopros.com/\">Provo SEO Pros</a> in 2001 and still runs it today, helping owner-led businesses get found online. Soto Growth Systems works alongside it on the other half of the problem: turning those leads into booked calls and steady revenue with a system that doesn't depend on the owner.</p>",
-     "Owner approved this paragraph on 28 September 2026"),
-    ("resources",
-     "https://link.provoseopros.com/widget/form/N8UId4BuC3fa2010iD7a",
-     "https://api.leadconnectorhq.com/widget/form/N8UId4BuC3fa2010iD7a",
-     "Same SGS form, neutral address instead of the Provo-branded one"),
+     "business growth systems.</p><p>Soto Growth Systems turns leads into booked calls and steady revenue with a system that doesn't depend on the owner.</p>",
+     "Owner approved SGS-only About Rich wording, 2 January 2027"),
     ("contact",
      'href="/#enquiry-form"',
      'href="#enquiry-form"',
@@ -161,6 +157,17 @@ CHANGES = [
     ('soto-growth-os', '<a\n            class="sgs-home-button sgs-home-secondary"\n            href="https://app.sotogrowthsystems.com/book/strategy-call"\n            target="_blank"\n            rel="noopener"\n          >\n            Book a Growth Leak Assessment\n          </a>', '<a\n            class="sgs-home-button sgs-home-secondary"\n            href="https://app.sotogrowthsystems.com/book/strategy-call"\n            target="_blank"\n            rel="noopener"\n          >\n            Book a Growth Strategy Call\n          </a>', 'Approved page wording, 2 January 2027'),
     ('soto-growth-os', '<a\n          class="sgs-home-button sgs-home-white-button"\n          href="/growth-leak-score/"\n          target="_blank"\n          rel="noopener"\n        >\n          Take the Free Assessment\n        </a>', '<a\n          class="sgs-home-button sgs-home-white-button"\n          href="/growth-leak-score/"\n          target="_blank"\n          rel="noopener"\n        >\n          Take the Free Growth Leak Score\n        </a>', 'Approved page wording, 2 January 2027'),
     ('soto-growth-os', '<a\n          class="sgs-home-button sgs-home-outline-button"\n          href="https://app.sotogrowthsystems.com/book/strategy-call"\n          target="_blank"\n          rel="noopener"\n        >\n          Book a Growth Leak Assessment\n        </a>', '<a\n          class="sgs-home-button sgs-home-outline-button"\n          href="https://app.sotogrowthsystems.com/book/strategy-call"\n          target="_blank"\n          rel="noopener"\n        >\n          Book a Growth Strategy Call\n        </a>', 'Approved bottom booking button wording, 2 January 2027'),
+    ('soto-growth-systems-find-and-fix-the-growth-leaks-costing-your-business-revenue', re.compile('No\\.\\ Soto\\ Growth\\ Systems\\ is\\ a\\ growth\\ infrastructure\\ company\\.\\ Marketing\\ fulfillment\\ work,\\ such\\ as\\ websites,\\ SEO,\\ advertising,\\ and\\ content,\\ is\\ handled\\ by\\ our\\ partner,\\ [^<>.\\n]{1,80}?\\.\\ SGS\\ owns\\ strategy,\\ systems,\\ and\\ accountability\\.'), 'No. Soto Growth Systems is a growth infrastructure company and is not a marketing agency. Marketing fulfillment work, such as websites, SEO, advertising, and content, is handled by our partner network. SGS owns strategy, systems, and accountability.', 'Approved brand fix, 2 January 2027'),
+    ('about-rich', re.compile('When\\ approved\\ marketing\\ work\\ is\\ appropriate,\\ [^<>.\\n]{1,80}?\\ may\\ provide\\ fulfillment'), 'When approved marketing work is appropriate, our partner network may provide fulfillment', 'Approved brand fix, 2 January 2027'),
+    ('about-rich', re.compile('SGS\\ is\\ broader\\ than\\ a\\ traditional\\ marketing\\ agency\\.\\ It\\ is\\ a\\ Growth\\ Infrastructure\\ Company\\.\\ [^<>.\\n]{1,80}?\\ may\\ fulfill\\ approved\\ marketing\\ work\\ when\\ appropriate\\.'), 'No. SGS is not a marketing agency. It is a growth infrastructure company.', 'Approved brand fix, 2 January 2027'),
+    ('about-rich', '<div class="sgs-home-grid-3"><article class="sgs-home-card"><h3>Assess</h3><p>Understand the business, evidence, current systems, constraints, and desired operating condition.</p></article><article class="sgs-home-card"><h3>Prioritize</h3><p>Translate findings into an ordered roadmap with owners, dependencies, decisions, and acceptance criteria.</p></article><article class="sgs-home-card"><h3>Implement</h3><p>Provide the appropriate blueprint, collaborative implementation, or ongoing operating support.</p></article></div>', '<div class="sgs-home-grid-3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important"><article class="sgs-home-card"><h3>Diagnose</h3><p>We identify which of the 10 Growth Leaks™ are active, using the Growth Leak Score™, a Professional Growth Leak Assessment™, or both.</p></article><article class="sgs-home-card"><h3>Design</h3><p>We map your current growth system, design the future-state Soto Growth OS™, and document the prioritized fixes in a roadmap.</p></article><article class="sgs-home-card"><h3>Install</h3><p>Depending on the level you choose, your team implements with our guidance, or SGS builds the CRM, workflows, and reporting directly.</p></article><article class="sgs-home-card"><h3>Operate</h3><p>KPI visibility and an accountability rhythm keep the system working, with optional ongoing Fractional Growth Operator™ support.</p></article></div>', 'Approved brand fix, 2 January 2027'),
+    ('about-rich', '<a class="sgs-home-button sgs-home-primary" href="/growth-leak-score/" target="_blank" rel="noopener">Take the Free Assessment</a>', '<a class="sgs-home-button sgs-home-primary" href="https://sotogrowthsystems.com/growth-leak-score/" target="_blank" rel="noopener">Take the Free Growth Leak Score</a>', 'Approved brand fix, 2 January 2027'),
+    ('about-rich', '<a class="sgs-home-button sgs-home-white-button" href="/growth-leak-score/" target="_blank" rel="noopener">Take the Free Assessment</a>', '<a class="sgs-home-button sgs-home-white-button" href="https://sotogrowthsystems.com/growth-leak-score/" target="_blank" rel="noopener">Take the Free Growth Leak Score</a>', 'Approved brand fix, 2 January 2027'),
+    ('about-rich', 'Start with the free Growth Leak Assessment', 'Start with the Free Growth Leak Score', 'Approved brand fix, 2 January 2027'),
+    ('about-rich', 'Use the free assessment as a starting point', 'Use the Free Growth Leak Score as a starting point', 'Approved brand fix, 2 January 2027'),
+    ('fractional-growth-operator', re.compile('handled\\ by\\ [^<>.\\n]{1,80}?\\ as\\ a\\ fulfillment\\ partner\\.'), 'handled by our partner network.', 'Approved brand fix, 2 January 2027'),
+    ('growth-os-implementation', re.compile('Marketing\\ fulfillment\\ may\\ be\\ coordinated\\ through\\ [^<>.\\n]{1,80}?'), 'Marketing fulfillment may be coordinated through our partner network', 'Approved brand fix, 2 January 2027'),
+    ('growth-os-implementation', re.compile('may\\ be\\ fulfilled\\ by\\ [^<>.\\n]{1,80}?\\ when\\ appropriate\\.'), 'may be fulfilled by our partner network when appropriate.', 'Approved brand fix, 2 January 2027'),
 ]
 
 
@@ -214,12 +221,28 @@ def main(xml_path):
         if "calendly" in content:
             sys.exit(f"{slug}: a Calendly reference is left over")
 
+        # Keep the Resources checklist form on the neutral embed address.
+        if slug == "resources":
+            content = re.sub(
+                r"https://[^/\s\"']+/widget/form/N8UId4BuC3fa2010iD7a",
+                "https://api.leadconnectorhq.com/widget/form/N8UId4BuC3fa2010iD7a",
+                content,
+            )
+
         for cslug, old, new, _ in CHANGES:
             if cslug == slug:
-                n = content.count(old)
+                if isinstance(old, re.Pattern):
+                    n = len(old.findall(content))
+                    label = old.pattern[:60]
+                else:
+                    n = content.count(old)
+                    label = old[:60]
                 if n != 1:
-                    sys.exit(f"{slug}: expected 1 match for change, found {n}: {old[:60]}")
-                content = content.replace(old, new)
+                    sys.exit(f"{slug}: expected 1 match for change, found {n}: {label}")
+                if isinstance(old, re.Pattern):
+                    content = old.sub(lambda _: new, content)
+                else:
+                    content = content.replace(old, new)
 
         for old_link, new_link in LINK_FIXES.items():
             content = content.replace(old_link, new_link)

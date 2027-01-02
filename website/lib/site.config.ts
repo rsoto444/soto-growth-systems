@@ -1,5 +1,5 @@
 // Business facts for Soto Growth Systems. Every value here was given by the
-// owner (see CLAUDE.md "My setup"). Never copy Provo SEO Pros facts in here.
+// owner (see CLAUDE.md "My setup"). Never copy facts from another business in here.
 export const site = {
   name: "Soto Growth Systems",
   url: "https://sotogrowthsystems.com",

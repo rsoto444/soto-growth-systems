@@ -10,7 +10,6 @@ export default function SiteFooter() {
         <div className="sgs-footer-col">
           <h3>Soto Growth Systems</h3>
           <p className="sgs-footer-tagline">Find and Fix the Growth Leaks Costing Your Business Revenue</p>
-          <p>Working alongside <a href="https://provoseopros.com/">Provo SEO Pros</a>, founded by Rich Soto in 2001.</p>
         </div>
         <div className="sgs-footer-col">
           <h3>Offers</h3>
