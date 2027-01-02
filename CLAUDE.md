@@ -150,7 +150,7 @@ This is the free version of the SEO Blueprint, frozen at the video. The living v
 
 ## My setup
 
-Soto Growth Systems (SGS), owner Rich Soto. Answers given in chat on Monday 28 September 2026. Never copy Provo SEO Pros facts onto this site.
+Soto Growth Systems (SGS), owner Rich Soto. Answers given in chat on Monday 28 September 2026. Never copy facts from another business onto this site.
 
 ### Voice
 - **The humour rule is OFF for SGS.** Pages and blog posts are straight, clear, warm, direct and coach-like. Concise, professional but not corporate, no gimmicks, no joke quota.
@@ -178,7 +178,7 @@ Soto Growth Systems (SGS), owner Rich Soto. Answers given in chat on Monday 28 S
 
 ### Proof
 - **None yet:** no reviews, testimonials, client results or case studies. Proof sections stay hidden. Never invent any.
-- **Experience (owner approved):** Rich founded Provo SEO Pros in 2001 and still runs it. It works alongside SGS: Provo gets owner-led businesses found online, SGS turns those leads into booked calls and steady revenue. Link "Provo SEO Pros" to https://provoseopros.com. SGS is still described as broader than a marketing agency.
+- **Experience (owner approved):** Rich has worked with owner-led businesses since 2001. Soto Growth Systems turns leads into booked calls and steady revenue. SGS is a growth infrastructure company and is not a marketing agency.
 
 ### Contact details (use exactly these everywhere)
 - **Phone:** +1 833-854-0901
@@ -188,7 +188,7 @@ Soto Growth Systems (SGS), owner Rich Soto. Answers given in chat on Monday 28 S
 - **SGS founded:** 2026
 
 ### GoHighLevel
-- **Sub-account:** "Soto Growth Systems" (location zm18Lm5Ivgd51TcsZMuJ). Never touch the Provo SEO Pros sub-account (wSReZrJU6zJSHyQp5LDp) or send SGS leads there.
+- **Sub-account:** "Soto Growth Systems" (location zm18Lm5Ivgd51TcsZMuJ). Never touch any other business's sub-account (including wSReZrJU6zJSHyQp5LDp) or send SGS leads there.
 - **Website leads go to:** Marketing Pipeline, stage "New Lead" (owner chose this Monday 28 September 2026). There is no "SGS Console Pipeline" in this sub-account.
 - **Booking calendar (31 December 2026):** strategy-call booking now uses Soto Growth OS at https://app.sotogrowthsystems.com/book/strategy-call. The old GoHighLevel calendar "SGS Strategy Call" (id sYr1vrezeCL4qO8ts0wo) and booking form ynKbHHHWFP4lyG4UN4PH are no longer linked from the site. Growth OS sends CSP frame-ancestors 'none', so the Book a Strategy Call page and /thank-you/ link out instead of embedding. Header and footer still go to /book-a-strategy-call/. The booking page line still says "Calls are held on Google Meet." Growth OS booking already asks for two separate optional SMS consents.
 - **Lead webhook (created Monday 28 September 2026):** workflow "Website Enquiry - sotogrowthsystems.com" (Inbound Webhook, a premium trigger that costs a small fee per run). The URL lives only in website/.env.local (gitignored) and, at launch, in Vercel as LEAD_WEBHOOK_URL. Never in code.
@@ -222,18 +222,18 @@ Soto Growth Systems (SGS), owner Rich Soto. Answers given in chat on Monday 28 S
 - Spec: gbp-soto-growth-systems.md, photos in gbp-photos/. Service-area profile, address hidden (2650 W 820 N, verification only), 20 Utah cities, primary category Business management consultant, phone +1 833-854-0901, website, description and logo are in.
 - Waiting on: Google's video verification. Still to add: hours (Mon to Fri 9 to 5), 4 secondary categories, 14 services, 7 products with photos, Latino-owned, booking link, attributes.
 - The stock cover photo was taken off the profile; the logo is the only image. Add a real cover photo of Rich with a client when one exists.
-- Never edit the Provo SEO Pros profile from SGS work, and never show Provo materials in SGS verification.
+- Never edit another business's profile from SGS work, and never show another business's materials in SGS verification.
 
 ### Keyword research (confirmed Tuesday 29 September 2026)
 - **Market:** United States, English. DataForSEO US database (location 2840); Utah checked separately for in-person terms.
 - **Business type:** national brand with a local layer (Utah County and Salt Lake County, in person).
 - **Services on the map:** the 7 offers above, in buyer words: business growth consulting, sales process design, CRM setup and cleanup, lead follow-up systems, KPI dashboards, SOPs, fractional COO (owner confirmed the Fractional Growth Operator is sold as fractional COO work).
-- **Lead industry:** contractors and home services. Rich has personally worked with HVAC, solar, roofing and concrete businesses through Provo SEO Pros since 2001 (owner, 29 September 2026). SGS also takes plumbing and electrical owners (no past-experience claim for those two).
+- **Lead industry:** contractors and home services. Rich has personally worked with HVAC, solar, roofing and concrete businesses since 2001 (owner, 29 September 2026). SGS also takes plumbing and electrical owners (no past-experience claim for those two).
 - **CRM specialty:** GoHighLevel (owner, 29 September 2026). Pages never claim expertise in other CRMs. SGS runs its own website enquiries, booking calendar and pipeline on GoHighLevel.
 - **CRM migration (owner, 29 September 2026):** when moving a client onto GoHighLevel, SGS can bring over contacts from spreadsheets or phones, contacts from another CRM, open deals and their stage, past notes and history, and reconnect existing forms, phone numbers and calendars. What moves is confirmed per job in the scope.
 - **Process scope (owner, 29 September 2026):** process improvement covers the whole business: growth, job delivery, finance, HR and admin processes. SGS fixes the process (mapping, SOPs, workflows, automation, owners) through the same Assessment, Blueprint, Guided and Managed offers and prices. SGS never gives accounting, legal or HR advice. The Fractional Growth Operator stays growth-system only.
 - **GoHighLevel searches (owner, 4 October 2026):** owned by SGS, positioned as implementation for owner-led businesses, never hourly setup gigs.
-- **Never target:** appointment setting, SEO/ads/websites/social (that is Provo SEO Pros), jobs/careers/setter hiring, software shopping terms.
+- **Never target:** appointment setting, SEO/ads/websites/social (handled by partner businesses), jobs/careers/setter hiring, software shopping terms.
 - **Data:** DataForSEO login in .env (DATAFORSEO_LOGIN / DATAFORSEO_PASSWORD). Semrush has no API units. Backlink authority not available, so blog posts use the flat difficulty ceiling of 30.
 
 ### Growth Leak Score (rebuilt Sunday 4 October 2026)
@@ -247,5 +247,5 @@ Soto Growth Systems (SGS), owner Rich Soto. Answers given in chat on Monday 28 S
 - **Google Analytics 4:** yes. Measurement ID `G-H0L5JTRNLM` (property 540063266). Standard gtag.js in the root layout, production hosts only (`sotogrowthsystems.com` and `www.sotogrowthsystems.com`).
 
 ### Open issues
-- **Resources page checklist form (checked Monday 28 September 2026):** the form "SGS - Resources - 10 Growth Leaks Checklist" (id N8UId4BuC3fa2010iD7a) lives in the SGS sub-account, so leads land in the right place. Only its embed link used the link.provoseopros.com white-label domain. The new site embeds the same form through the neutral api.leadconnectorhq.com address.
-- **Off-page skill (Wednesday 30 September 2026):** the owner's offpage-seo skill is installed at .claude/skills/offpage-seo (copied from the Provo SEO Pros repo). DataForSEO backlink data now works on this account, so backlink authority is available. Human-facing files from the skill follow this CLAUDE.md's formatting rules (no tables in files the owner reads). Nothing has been run for sotogrowthsystems.com yet.
+- **Resources page checklist form (checked Monday 28 September 2026):** the form "SGS - Resources - 10 Growth Leaks Checklist" (id N8UId4BuC3fa2010iD7a) lives in the SGS sub-account, so leads land in the right place. Its earlier embed link used a white-label domain. The new site embeds the same form through the neutral api.leadconnectorhq.com address.
+- **Off-page skill (Wednesday 30 September 2026):** the owner's offpage-seo skill is installed at .claude/skills/offpage-seo. DataForSEO backlink data now works on this account, so backlink authority is available. Human-facing files from the skill follow this CLAUDE.md's formatting rules (no tables in files the owner reads). Nothing has been run for sotogrowthsystems.com yet.

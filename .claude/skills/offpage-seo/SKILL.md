@@ -1,6 +1,6 @@
 ---
 name: offpage-seo
-description: Runs white-hat off-page SEO for Provo SEO Pros / Soto Growth Systems sites and client sites using DataForSEO data — backlink audits, competitor link gap, broken-link reclamation, unlinked brand mentions, Google Business Profile, citations/NAP, reviews, digital PR and AI/LLM brand visibility. Use this skill whenever the user mentions off-page SEO, backlinks, link building, link gap, referring domains, brand mentions, citations, NAP, local listings, reviews, digital PR, authority, "DR"/domain rank, AI Overview or ChatGPT visibility, or asks to grow rankings for a domain beyond on-page fixes — even if they don't say "off-page".
+description: Runs white-hat off-page SEO for Soto Growth Systems sites and client sites using DataForSEO data — backlink audits, competitor link gap, broken-link reclamation, unlinked brand mentions, Google Business Profile, citations/NAP, reviews, digital PR and AI/LLM brand visibility. Use this skill whenever the user mentions off-page SEO, backlinks, link building, link gap, referring domains, brand mentions, citations, NAP, local listings, reviews, digital PR, authority, "DR"/domain rank, AI Overview or ChatGPT visibility, or asks to grow rankings for a domain beyond on-page fixes — even if they don't say "off-page".
 ---
 
 # Off-Page SEO (DataForSEO)
@@ -11,10 +11,10 @@ Read `references/tactics.md` for the full prioritized tactic list (what, why, en
 
 ## Non-negotiable guardrails
 
-These protect the client's domain and the PSP/SGS brand. If a request conflicts with them, stop and explain.
+These protect the client's domain and the SGS brand. If a request conflicts with them, stop and explain.
 
 1. **No link schemes.** Never buy, sell, or exchange links for ranking; no PBNs, link farms, expired-domain redirects to borrow authority, paid guest posts without `rel="sponsored"`, automated link drops, comment/forum spam, or "web 2.0" link networks. These violate Google's spam policies.
-2. **No fake signals.** No fake reviews, review gating, incentivized reviews, fake profiles, fake engagement, fake testimonials, or invented credentials. Outreach must never claim results, awards, team size, clients, or data that aren't documented. (PSP is a one-person founder-led business — don't write "our team" copy for PSP.)
+2. **No fake signals.** No fake reviews, review gating, incentivized reviews, fake profiles, fake engagement, fake testimonials, or invented credentials. Outreach must never claim results, awards, team size, clients, or data that aren't documented. (SGS is a one-person founder-led business — don't write "our team" copy for SGS.)
 3. **No invented personalization.** Every personalized line in an outreach draft must be traceable to a real page/URL in the prospect data. If there's nothing real, use the neutral template.
 4. **Human approval gate.** All outreach drafts go to `outreach/drafts/` with status `DRAFT – needs approval`. Never send.
 5. **Disavow is rare.** Don't generate a disavow file unless there is a manual action in Search Console or clear evidence the site bought/built manipulative links. Low-quality links alone are normally ignored by Google. Flag, don't disavow.
@@ -44,7 +44,7 @@ DataForSEO is pay-as-you-go (per request + per row). Before any run:
 ## Inputs to collect first
 
 Ask only for what's missing:
-1. Target domain (and whether it's a PSP/SGS own site or a client).
+1. Target domain (and whether it's an SGS own site or a client).
 2. Business type: local service (has GBP) or non-local.
 3. 3–5 real competitors (or permission to pull them from DataForSEO Labs `competitors_domain`).
 4. Brand name variants (for mention search) and exact NAP (name, address, phone) as it should appear.

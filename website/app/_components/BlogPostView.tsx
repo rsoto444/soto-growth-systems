@@ -36,8 +36,7 @@ export default function BlogPostView({ post }: { post: BlogPost }) {
           <div className="sgsx-post-body" dangerouslySetInnerHTML={{ __html: post.html }} />
           <aside className="sgsx-post-author" aria-label="About the author">
             <p>
-              <strong><a href="/about-rich/">Rich Soto</a></strong> founded Soto Growth Systems. He has worked with owner-led businesses since 2001
-              through his agency, <a href="https://provoseopros.com" rel="noopener">Provo SEO Pros</a>.
+              <strong><a href="/about-rich/">Rich Soto</a></strong> founded Soto Growth Systems. He has worked with owner-led businesses since 2001.
             </p>
           </aside>
         </article>
