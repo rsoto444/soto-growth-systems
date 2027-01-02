@@ -39,6 +39,61 @@ export const enquiryFormHtml = `
     <div class="sgsx-field sgsx-field--full"><label for="ef-constraint">What is your biggest growth constraint right now</label><textarea id="ef-constraint" name="growth_constraint" rows="5" minlength="10" required></textarea></div>
   </div>
   <div class="sgsx-check"><input id="ef-privacy" name="privacy_consent" type="checkbox" value="yes" required><label for="ef-privacy">I agree to the <a href="/privacy-policy/">Privacy Policy</a></label></div>
-  <button type="submit" class="sgs-btn sgs-btn--primary">Send Enquiry</button>
+  <button type="submit" class="sgs-btn sgs-btn--primary">Send Message</button>
 </form>
-<script>(function(){var s=document.currentScript,f=s&&s.previousElementSibling,t=performance.now();if(f&&f.elements&&f.elements.fs_e)f.addEventListener("submit",function(){f.elements.fs_e.value=String(Math.round(performance.now()-t));});})();</script>`;
+<script>(function(){var s=document.currentScript,f=s&&s.previousElementSibling,t=performance.now();if(f&&f.elements&&f.elements.fs_e)f.addEventListener("submit",function(){f.elements.fs_e.value=String(Math.round(performance.now()-t));});})();</script><script>(function(){
+var s=document.currentScript,f=s&&s.previousElementSibling;while(f&&f.tagName!=='FORM')f=f.previousElementSibling;
+if(!f||f.tagName!=="FORM")return;
+var first=null;
+function id(el){return (el.id||el.name)+"-"+"usability-error";}
+function clear(el){
+ var e=document.getElementById(id(el));
+ if(e)e.remove();
+ el.removeAttribute("aria-invalid");
+ var d=(el.getAttribute("aria-describedby")||"").split(" ").filter(function(x){return x&&x!==id(el);});
+ if(d.length)el.setAttribute("aria-describedby",d.join(" "));else el.removeAttribute("aria-describedby");
+}
+function label(el){
+ var l=el.labels&&el.labels[0];
+ return (l?l.textContent:el.name||"this field").trim();
+}
+function message(el){
+ var n=el.name,v=el.validity;
+ var messages={
+  name:"Enter your name.",
+  email:"Enter an email like name@example.com.",
+  company_name:"Enter your company name.",
+  website:"Enter your website address.",
+  phone:"Enter a phone number like 801-555-0123.",
+  revenue_range:"Choose your annual revenue range.",
+  help_topic:"Choose how we can help.",
+  growth_constraint:"Tell us your biggest growth constraint.",
+  privacy_consent:"Please check this box to continue."
+ };
+ if(v.tooShort)return "Enter at least "+el.minLength+" characters.";
+ return messages[n]||("Complete "+label(el).toLowerCase()+".");
+}
+var timer=null;
+f.addEventListener("invalid",function(ev){
+ var el=ev.target;
+ if(!el||!el.validity)return;
+ ev.preventDefault();
+ clear(el);
+ var e=document.createElement("span");
+ e.id=id(el);e.className="usability-field-error";e.textContent=message(el);
+ e.setAttribute("aria-live","polite");
+ var wrap=el.closest(".sgsx-check,.check,fieldset > div");
+ if((el.type==="checkbox"||el.type==="radio")&&wrap)wrap.appendChild(e);
+ else if(el.parentElement&&el.parentElement.tagName==="LABEL")el.parentElement.appendChild(e);
+ else el.insertAdjacentElement("afterend",e);
+ el.setAttribute("aria-invalid","true");
+ var d=el.getAttribute("aria-describedby");
+ el.setAttribute("aria-describedby",(d?d+" ":"")+e.id);
+ if(!first){
+  first=el;
+  timer=setTimeout(function(){if(first)first.focus();first=null;},0);
+ }
+},true);
+function update(ev){var el=ev.target;if(el&&el.validity&&el.validity.valid)clear(el);}
+f.addEventListener("input",update);f.addEventListener("change",update);
+})();</script>`;

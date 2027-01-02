@@ -4,7 +4,7 @@
 // Flow: intro -> 10 questions -> contact details (required) -> results.
 // The score is only shown after the details reach GoHighLevel via /api/lead.
 import { useEffect, useMemo, useState } from "react";
-import { LEAKS, overallScore, rankLeaks, scoreBand } from "@/lib/growth-leak";
+import { LEAKS, FIRST_ANSWERS, overallScore, rankLeaks, scoreBand } from "@/lib/growth-leak";
 import { SMS_INFORMATIONAL_CONSENT_TEXT, SMS_MARKETING_CONSENT_TEXT } from "@/lib/sms-consent";
 
 const STORE = "sgs-growth-leak-answers";
@@ -112,8 +112,8 @@ export default function ScoreApp({ bookingUrl }: { bookingUrl: string }) {
             <p className="sgs-lead">Find which of the 10 growth leaks is quietly costing you revenue, and see exactly where to focus next.</p>
             <p className="sgs-note">10 questions · About 5 minutes · No login</p>
             <div className="sgs-btns">
-              <button type="button" className="sgs-btn sgs-btn--primary" onClick={() => start(false)}>Find my growth leaks →</button>
-              {started && <button type="button" className="sgs-btn sgs-btn--ghost" onClick={() => start(true)}>Continue saved assessment →</button>}
+              <button type="button" className="sgs-btn sgs-btn--primary" onClick={() => start(false)}>Take the Free Growth Leak Score</button>
+              {started && <button type="button" className="sgs-btn sgs-btn--ghost" onClick={() => start(true)}>Continue saved score →</button>}
             </div>
           </div>
         </section>
@@ -136,7 +136,7 @@ export default function ScoreApp({ bookingUrl }: { bookingUrl: string }) {
               <h2>Clarity before complexity.</h2>
               <p>Soto Growth Systems helps businesses replace disconnected marketing and sales activity with a visible, accountable revenue system.</p>
             </div>
-            <div className="sgs-btns"><button type="button" className="sgs-btn sgs-btn--primary" onClick={() => start(false)}>Run the diagnostic →</button></div>
+            <div className="sgs-btns"><button type="button" className="sgs-btn sgs-btn--primary" onClick={() => start(false)}>Take the Free Growth Leak Score</button></div>
           </div>
         </section>
       </>
@@ -157,8 +157,8 @@ export default function ScoreApp({ bookingUrl }: { bookingUrl: string }) {
             {leak.answers.map((a) => (
               <label key={a.label} className={answers[step] === a.value ? "is-on" : ""}>
                 <input type="radio" name={`leak-${step}`} checked={answers[step] === a.value} onChange={() => choose(a.value)} />
-                <strong>{a.label}</strong>
-                <span>{a.detail}</span>
+                <strong>{step === 0 ? FIRST_ANSWERS[a.value] ?? a.label : a.label}</strong>
+                {step !== 0 && <span>{a.detail}</span>}
               </label>
             ))}
           </fieldset>
@@ -284,7 +284,7 @@ export default function ScoreApp({ bookingUrl }: { bookingUrl: string }) {
           </ul>
           <div className="sgs-btns">
             <a className="sgs-btn sgs-btn--primary" href={bookingUrl} target="_blank" rel="noopener">Book my strategy session ↗</a>
-            <button type="button" className="sgs-btn sgs-btn--ghost" onClick={() => start(false)}>Retake assessment</button>
+            <button type="button" className="sgs-btn sgs-btn--ghost" onClick={() => start(false)}>Retake the Free Growth Leak Score</button>
           </div>
         </div>
       </section>
