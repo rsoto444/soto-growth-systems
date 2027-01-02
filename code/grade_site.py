@@ -91,7 +91,7 @@ def grade(url, h, all_titles, perf):
     # 10 schema
     types = set(re.findall(r'"@type":"(\w+)"', h))
     if isoffer and not ({"Service", "Offer"} & types): f.add("onpage:9:0")
-    if '"sameAs"' not in re.sub(r'"sameAs":\["https://provoseopros.com/"\]', "", h): f.add("onpage:9:4")
+    if '"sameAs"' not in h: f.add("onpage:9:4")
     # 11 faq
     faq = "<details" in main
     if not faq and not islegal: f.add("onpage:10:0")

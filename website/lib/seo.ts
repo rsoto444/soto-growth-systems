@@ -41,7 +41,6 @@ export const founderSchema = {
   jobTitle: "Founder",
   url: `${site.url}/about-rich/`,
   worksFor: { "@id": ORG_ID },
-  sameAs: ["https://provoseopros.com/"],
 };
 
 export function serviceSchema(name: string, description: string, path: string, price?: number, priceNote?: string, extra?: { alternateName?: string[]; serviceType?: string }) {

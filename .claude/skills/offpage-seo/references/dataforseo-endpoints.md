@@ -55,7 +55,7 @@ claude mcp add dataforseo \
 ```
 The official MCP exposes SERP, Keywords, Labs, Backlinks, On-Page, Business Data, and Domain Analytics. Content Analysis and LLM Mentions may need the REST fallback (`scripts/dfs.py`).
 
-## Verified on provoseopros.com (Wednesday 30 September 2026)
+## Verified on an earlier site (Wednesday 30 September 2026)
 - Worked: `backlinks/summary/live`, `referring_domains/live`, `anchors/live`, `backlinks/live` with filter `["is_broken","=",true]`, `domain_pages/live`, `bulk_ranks/live`, `bulk_referring_domains/live`, `domain_intersection/live` (`intersection_mode: "partial"`), `business_data/google/my_business_info/live`, `serp/google/organic/live/regular`.
 - Failed: `timeseries_new_lost_summary/live` rejected `date_from` ("Invalid Field"). Check the docs for the right parameter before the next monthly run.
 - Spam filter used: `backlinks_spam_score >= 30` marked 194 of 213 referring domains as spam.

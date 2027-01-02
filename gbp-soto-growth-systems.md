@@ -33,11 +33,11 @@ Next: once video verification is approved, add the rest (hours, secondary catego
 - Consultant
 - Business to business service
 
-**Why only 5 of 10:** these are the only live categories SGS genuinely delivers. The next closest (Marketing consultant, Marketing agency, Advertising agency) describe Provo SEO Pros, not SGS. Using them would blur the two businesses, which matters because they share an owner and an address.
+**Why only 5 of 10:** these are the only live categories SGS genuinely delivers. The next closest (Marketing consultant, Marketing agency, Advertising agency) describe marketing agencies, not SGS. Using them would blur the two businesses, which matters because they share an owner and an address.
 
 **Extras, only if true:**
 - Business administration service: use only if SGS starts running admin tasks for clients
-- Marketing consultant: use only if you want SGS to compete for marketing advice, knowing it overlaps Provo SEO Pros
+- Marketing consultant: use only if you want SGS to compete for marketing advice, knowing it overlaps marketing agency work
 
 When you type the primary into Google's category box, pick the exact match from the dropdown. If "Business management consultant" doesn't appear, tell me what does before choosing.
 
@@ -83,7 +83,7 @@ These match your strategy call calendar. Holidays: set special hours in the prof
 Upload these first. Real photos only; no stock faces.
 - **Logo:** gbp-photos/logo-sgs-720.png (the "SGS" mark, 720 by 720 pixels)
 - **Cover:** gbp-photos/cover-growth-workflow-board.jpg (1080 by 608). Stock for now; swap for a real photo of you with a client when you have one.
-- **Team:** your headshot. The Provo SEO Pros headshot is a real photo of you and can be reused.
+- **Team:** your headshot. Your existing headshot is a real photo of you and can be reused.
 - **At work:** 3 to 5 real photos from client sessions, workshops or your workspace, added over the first month.
 
 ## 7. Attributes · OPEN, needs 1 minute from you
@@ -166,8 +166,8 @@ Google now answers questions on Maps from your website, so these live on the sit
 - ✅ No virtual office or PO box
 - ✅ Every city is within a 2-hour drive
 - ✅ Every category and service is something SGS delivers
-- ⚠️ **Same address as Provo SEO Pros, which shows it publicly.** SGS keeps its address hidden, and has its own phone, website, categories and hours. Two real businesses with the same owner at one home address usually coexist this way. That is practitioner experience, not a written Google rule, so some risk remains.
-- ⚠️ **Verification:** Google may ask for a short video. Show SGS branding, business paperwork with the SGS name, and where you work. Never show Provo SEO Pros materials in the SGS video.
+- ⚠️ **Same address as another business, which shows it publicly.** SGS keeps its address hidden, and has its own phone, website, categories and hours. Two real businesses with the same owner at one home address usually coexist this way. That is practitioner experience, not a written Google rule, so some risk remains.
+- ⚠️ **Verification:** Google may ask for a short video. Show SGS branding, business paperwork with the SGS name, and where you work. Never show another business's materials in the SGS video.
 
 ## Open before this profile goes live
 
