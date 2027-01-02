@@ -15,12 +15,20 @@ export type Leak = {
   answers: Answer[];
 };
 
+// Simpler display text only. Submitted answers and scores keep their original values.
+export const FIRST_ANSWERS: Record<number, string> = {
+  0: "No, I don't know",
+  35: "Mostly from referrals",
+  70: "Yes, from a few sources",
+  100: "Yes, and I track every source",
+};
+
 export const LEAKS: Leak[] = [
  {
   "short": "Source",
   "name": "Lead Source",
-  "prompt": "How reliably can you explain where your next qualified leads will come from?",
-  "context": "A healthy lead engine is diversified, measurable, and predictable enough to plan around.",
+  "prompt": "Do you know where your next customers will come from?",
+  "context": "A healthy business has steady ways to find new customers and knows which ones work.",
   "consequence": "Pipeline volume changes without warning, making growth expensive and difficult to forecast.",
   "nextMove": "Choose one primary and one secondary channel, then track qualified opportunities and revenue by source every week.",
   "metric": "Qualified leads by source",
@@ -50,8 +58,8 @@ export const LEAKS: Leak[] = [
  {
   "short": "Capture",
   "name": "Lead Capture",
-  "prompt": "What happens when a prospect raises their hand?",
-  "context": "Every inquiry should enter one visible system with the right contact details, source, and owner.",
+  "prompt": "What happens when someone contacts your business for the first time?",
+  "context": "Every new inquiry should be saved in one place, with contact details and a person responsible for responding.",
   "consequence": "Good opportunities disappear across inboxes, forms, DMs, calls, and team members.",
   "nextMove": "Route every form, call, chat, and DM into one lead record with a source, timestamp, and assigned owner.",
   "metric": "Lead capture rate",
@@ -81,8 +89,8 @@ export const LEAKS: Leak[] = [
  {
   "short": "Speed",
   "name": "Speed-to-Lead",
-  "prompt": "How quickly does a new lead receive a useful first response?",
-  "context": "Fast acknowledgement plus clear ownership protects intent while it is highest.",
+  "prompt": "How quickly does a new customer inquiry get a helpful reply?",
+  "context": "People are more likely to keep talking with you when someone replies quickly.",
   "consequence": "Prospects cool off, keep searching, or choose the first competitor who responds.",
   "nextMove": "Create an instant acknowledgement and a five-minute human-response standard during business hours.",
   "metric": "Median first-response time",
@@ -112,8 +120,8 @@ export const LEAKS: Leak[] = [
  {
   "short": "Follow-up",
   "name": "Follow-Up",
-  "prompt": "What happens when a qualified prospect does not reply right away?",
-  "context": "A complete follow-up system creates useful, timely contact without relying on memory.",
+  "prompt": "What happens when an interested customer doesn't reply right away?",
+  "context": "Your team should know when to follow up and who will do it.",
   "consequence": "Interested prospects are mistaken for lost leads before they have had time to decide.",
   "nextMove": "Install a 14-day multi-channel cadence with named owners, useful touches, and a longer nurture path.",
   "metric": "Touches before disposition",
@@ -143,8 +151,8 @@ export const LEAKS: Leak[] = [
  {
   "short": "Appts",
   "name": "Appointments",
-  "prompt": "How reliably do booked appointments turn into qualified conversations?",
-  "context": "Qualification, confirmation, reminders, and no-show recovery should work as one system.",
+  "prompt": "How often do booked appointments actually happen as planned?",
+  "context": "Confirm appointments and send reminders so fewer people miss them.",
   "consequence": "Calendar volume looks healthy while no-shows and poor-fit meetings consume the team.",
   "nextMove": "Add a short qualification step, multi-channel reminders, and a same-day no-show recovery workflow.",
   "metric": "Qualified show rate",
@@ -174,8 +182,8 @@ export const LEAKS: Leak[] = [
  {
   "short": "Sales",
   "name": "Sales Process",
-  "prompt": "How consistent is the journey from first conversation to decision?",
-  "context": "A strong sales process makes discovery, fit, value, objections, and next steps repeatable.",
+  "prompt": "Does your team follow the same steps from the first sales conversation to a decision?",
+  "context": "A clear sales process helps everyone know what to ask and what to do next.",
   "consequence": "Results depend on individual talent, and the team cannot see why deals stall or close.",
   "nextMove": "Define the discovery, qualification, recommendation, follow-up, and disposition steps—and review calls weekly.",
   "metric": "Qualified close rate",
@@ -205,8 +213,8 @@ export const LEAKS: Leak[] = [
  {
   "short": "CRM",
   "name": "CRM Discipline",
-  "prompt": "Can your CRM tell you the truth about every active opportunity?",
-  "context": "The CRM should be the shared operational record—not an optional reporting chore.",
+  "prompt": "Can you trust your customer records to show where every potential sale stands?",
+  "context": "Your CRM (customer tracking system) should be the one place your team updates and checks.",
   "consequence": "Forecasts become guesses, handoffs break, and follow-up slips through missing or stale records.",
   "nextMove": "Simplify stages, require a next action and owner on every open deal, then audit pipeline hygiene weekly.",
   "metric": "Open deals with next action",
@@ -236,8 +244,8 @@ export const LEAKS: Leak[] = [
  {
   "short": "KPIs",
   "name": "KPI Visibility",
-  "prompt": "How quickly can you see where revenue performance is breaking down?",
-  "context": "A useful scorecard connects activity, pipeline, conversion, revenue, and ownership.",
+  "prompt": "How quickly can you tell where your business is losing sales?",
+  "context": "Track a few numbers each week to see how inquiries turn into sales.",
   "consequence": "Problems surface at the end of the month—too late to correct the behavior that caused them.",
   "nextMove": "Build one weekly scorecard covering leads, response time, appointments, show rate, close rate, and revenue.",
   "metric": "Scorecard updated on time",
@@ -267,8 +275,8 @@ export const LEAKS: Leak[] = [
  {
   "short": "Ownership",
   "name": "Accountability",
-  "prompt": "When a number misses target, is the next corrective action clear?",
-  "context": "Accountability combines a visible standard, a named owner, a review rhythm, and follow-through.",
+  "prompt": "When results fall short of your goals, does your team know what to do?",
+  "context": "Each goal needs an owner, regular check-ins, and follow-through.",
   "consequence": "The same breakdowns repeat because goals are discussed without changing daily behavior.",
   "nextMove": "Assign one owner to every KPI and add a weekly meeting that ends with named actions and due dates.",
   "metric": "Actions completed by due date",
@@ -298,8 +306,8 @@ export const LEAKS: Leak[] = [
  {
   "short": "Owner",
   "name": "Owner Bottleneck",
-  "prompt": "How much of the revenue engine can operate well without the owner?",
-  "context": "The owner should set direction and solve high-value problems—not carry every handoff and decision.",
+  "prompt": "How well does your team keep winning customers without you?",
+  "context": "You should be able to focus on big decisions while your team handles daily work.",
   "consequence": "Growth increases workload, team decisions slow down, and the business cannot scale cleanly.",
   "nextMove": "Map the three owner-dependent handoffs that delay revenue, then transfer one with a clear rule and scorecard.",
   "metric": "Owner-free revenue handoffs",

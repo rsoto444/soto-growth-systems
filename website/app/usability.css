@@ -1,0 +1,26 @@
+/* Usability preview fixes, 2 January 2027 */
+.sgs-resources h1,.sgs-resources h2,.sgs-resources h3,.sgs-resources h4{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
+.sgs-resources h1,.sgs-resources h2{font-weight:800}
+.sgs button.sgs-btn{font-family:Inter,system-ui,sans-serif}
+.sgsx-check--sms label{color:#334155}
+.sgsx-answers span{color:#334155}
+.sgsx-page .sgs-home-dark p,
+.sgsx-page .sgs-home-hero-card p,
+.sgsx-page .sgs-home-hero-card li,
+.sgsx-page .sgs-home-dark .sgs-home-checks li{color:#EFF6FF!important}
+.sgsx-page .sgs-home-dark .sgs-home-eyebrow{color:#D4A72C!important}
+.sgs-resources{--sgs-text:#334155;--sgs-muted:#64748B}
+.sgs-resources{--sgs-text:#334155}
+.sgsx-usability-error{display:block;margin:6px 0 0;color:#B91C1C;font-size:.9375rem;font-weight:600;line-height:1.4}
+.sgsx-field [aria-invalid=true]{border-color:#B91C1C}
+.sgsx-offer-desc{display:block;font-size:.875rem;font-weight:400;line-height:1.4;margin-top:2px}
+@media(max-width:640px){
+ .sgsx-page .sgs-home-hero-compact{padding-top:24px!important;padding-bottom:32px!important}
+ .sgsx-page .sgs-home-hero-compact h1{font-size:2.15rem;line-height:1.08;margin-bottom:.4em}
+ .sgsx-page .sgs-home-hero-compact .sgs-lead,.sgsx-page .sgs-home-hero-compact .sgs-answer{font-size:1rem;line-height:1.45}
+ .sgsx-page .sgs-home-hero-compact .sgs-answer{padding:12px 14px;margin-bottom:0}
+ .sgsx-page .sgs-home-hero-compact .sgs-btns{margin-top:16px;gap:10px}
+ .sgsx-page .sgs-home-hero-compact .sgs-btn{padding:13px 18px}
+}
+.usability-field-error{display:block;margin:6px 0 0;color:#B91C1C;font-size:.9375rem;font-weight:600;line-height:1.4}
+.sgs [aria-invalid=true]{border-color:#B91C1C}

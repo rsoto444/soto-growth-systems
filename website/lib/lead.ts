@@ -21,12 +21,8 @@ export function trimPayload(payload: Payload): Payload {
 const GENERAL_REQUIRED: { key: string; label: string; ok: (p: Payload) => boolean }[] = [
   { key: "name", label: "name", ok: (p) => !!str(p.name) },
   { key: "email", label: "email", ok: (p) => !!str(p.email) },
-  { key: "company_name", label: "company", ok: (p) => !!str(p.company_name) },
-  { key: "website", label: "website", ok: (p) => !!str(p.website) },
-  { key: "phone", label: "phone number (at least 10 digits)", ok: (p) => digits(p.phone).length >= 10 },
-  { key: "revenue_range", label: "annual revenue range", ok: (p) => !!str(p.revenue_range) },
-  { key: "help_topic", label: "how we can help", ok: (p) => !!str(p.help_topic) },
-  { key: "growth_constraint", label: "biggest growth constraint", ok: (p) => str(p.growth_constraint).length > 0 },
+  { key: "phone", label: "phone number (at least 10 digits)", ok: (p) => !str(p.phone) || digits(p.phone).length >= 10 },
+  { key: "growth_constraint", label: "message", ok: (p) => str(p.growth_constraint).length > 0 },
   { key: "privacy_consent", label: "privacy consent", ok: (p) => str(p.privacy_consent) === "yes" },
 ];
 

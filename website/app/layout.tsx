@@ -5,6 +5,7 @@ import GoogleAnalytics from "./_components/GoogleAnalytics";
 import { businessSchema, founderSchema } from "@/lib/seo";
 import { site } from "@/lib/site.config";
 import "./globals.css";
+import "./usability.css";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 

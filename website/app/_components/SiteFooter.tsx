@@ -2,6 +2,13 @@
 import { site } from "@/lib/site.config";
 import { wpPage } from "@/lib/pages";
 
+const offerDescriptions: Record<string, string> = {
+  "/growth-os-blueprint/": "Self-Implementation — we design it, your team builds it",
+  "/growth-os-guided-implementation/": "We build it with your team",
+  "/growth-os-managed-implementation/": "We build it for you and keep it running",
+  "/fractional-growth-operator/": "We help run your business operations on an ongoing basis",
+};
+
 export default function SiteFooter() {
   const tel = site.phone.replace(/[^+\d]/g, "");
   return (
@@ -13,11 +20,11 @@ export default function SiteFooter() {
         </div>
         <div className="sgs-footer-col">
           <h3>Offers</h3>
-          <ul>{site.offers.filter((o) => wpPage(o.href)).map((o) => <li key={o.href}><a href={o.href}>{o.label}</a></li>)}</ul>
+          <ul>{site.offers.filter((o) => wpPage(o.href)).map((o) => <li key={o.href}><a href={o.href}>{o.label}{offerDescriptions[o.href] && <span className="sgsx-offer-desc">{offerDescriptions[o.href]}</span>}</a></li>)}</ul>
         </div>
         <div className="sgs-footer-col">
           <h3>Company</h3>
-          <ul>{site.company.map((o) => <li key={o.href}><a href={o.href}>{o.label}</a></li>)}</ul>
+          <ul>{site.company.map((o) => <li key={o.href}><a href={o.href}>{o.label}{offerDescriptions[o.href] && <span className="sgsx-offer-desc">{offerDescriptions[o.href]}</span>}</a></li>)}</ul>
         </div>
         <div className="sgs-footer-col sgs-footer-col--cta">
           <h3>Contact</h3>
