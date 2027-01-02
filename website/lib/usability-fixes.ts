@@ -117,6 +117,9 @@ const changes: Record<string, Change[]> = {
     }
   ],
   "/implementation-options/": [
+    {"from": "<h1>Growth Systems Implementation Options: Choose How Your Growth OS Gets Installed</h1>", "to": "<h1>Growth Systems Implementation Options: Choose How Your Growth OS Gets Installed</h1><p>Start with the free quiz. Then choose one of three options: do it yourself, work with us, or have us do it for you. Every option starts with either the free Growth Leak Score or the Professional Growth Leak Assessment™. You don’t need to buy the paid assessment first.</p>", "all": false},
+    {"from": "No pricing decisions here — just clarity on which implementation path fits your business today.", "to": "All prices are starting prices. Your final price depends on what your business needs.", "all": false},
+    {"from": "Every engagement starts with the same diagnosis.", "to": "Every engagement starts with a diagnosis: the free Growth Leak Score or the Professional Growth Leak Assessment™.", "all": false},
     {
       "from": "<h3>Growth OS Blueprint™ — Self-Implementation</h3>",
       "to": "<h3>Growth OS Blueprint™ — Self-Implementation</h3><p class=\"sgs-offer-summary\"><strong>We design it, your team builds it.</strong></p>",
@@ -137,6 +140,41 @@ const changes: Record<string, Change[]> = {
 
 const legal = new Set(["/privacy-policy/", "/terms-of-use/"]);
 
+function applyDecisionLinks(path: string, html: string): string {
+  let result = html.replace(/<a\b([^>]*?)>([^<]*)<\/a>/g, (whole: string, attrs: string, label: string) => {
+    const match = attrs.match(/\bhref="([^"]*)"/);
+    if (!match) return whole;
+    const original = match[1];
+    let href = original;
+    let text = label;
+    const t = label.trim();
+    const clean = (v: string) => v.replace(/&amp;/g, "&").replace(/^https:\/\/(www\.)?sotogrowthsystems\.com/, "");
+    if (t === "Compare Implementation Options") href = "/implementation-options/";
+    else if (["Growth Leak Score", "Take the Free Growth Leak Score", "Take the Free Assessment"].includes(t) && clean(href) === "/growth-leak-assessment/") href = "/growth-leak-score/";
+
+    const destination = clean(href);
+    if (destination.startsWith("/growth-leak-score/") && ["Take the Free Assessment", "Assess Your Growth Leaks"].includes(t)) text = "Take the Free Growth Leak Score";
+    if (destination === "https://app.sotogrowthsystems.com/book/strategy-call" && ["Book a Growth Leak Assessment", "Book This Assessment", "Open Scheduler", "Open Scheduler in a New Tab"].includes(t)) text = "Book a Growth Strategy Call";
+    if (destination === "/growth-leak-assessment/" && ["Book a Growth Leak Assessment", "Book Assessment"].includes(t)) text = "See the Growth Leak Assessment™";
+    if (href === original && text === label) return whole;
+    const nextAttrs = attrs.slice(0, match.index) + 'href="' + href + '"' + attrs.slice((match.index ?? 0) + match[0].length);
+    return "<a" + nextAttrs + ">" + text + "</a>";
+  });
+
+  if (path === "/book-a-strategy-call/") {
+    const section = result.match(/<section class="sgs-sec">\s*<div class="sgs-wrap">\s*<div class="sgs-sec__head">\s*<h2>Choose a Time<\/h2>[\s\S]*?<\/section>/);
+    if (section) {
+      const button = section[0].match(/<a\b[^>]*href="https:\/\/app\.sotogrowthsystems\.com\/book\/strategy-call"[^>]*>[\s\S]*?<\/a>/);
+      const note = section[0].match(/<p class="sgs-btn-note">[\s\S]*?<\/p>/);
+      if (button) {
+        result = result.replace(section[0], () => "");
+        result = result.replace(/(<p class="sgs-lead">[\s\S]*?<\/p>)/, (lead: string) => lead + '<div class="sgs-btns">' + button[0] + "</div>" + (note ? note[0] : ""));
+      }
+    }
+  }
+  return result;
+}
+
 export function applyUsabilityFixes(path: string, html: string): string {
   let result = html;
   for (const c of changes[path] ?? []) {
@@ -147,5 +185,6 @@ export function applyUsabilityFixes(path: string, html: string): string {
       .replace(/#dbe4f0/gi, "#EFF6FF")
       .replace(/#93c5fd/gi, "#D4A72C");
   }
+  if (!legal.has(path)) result = applyDecisionLinks(path, result);
   return result;
 }

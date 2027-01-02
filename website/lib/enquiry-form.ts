@@ -27,16 +27,16 @@ export const enquiryFormHtml = `
   <div class="sgsx-form-grid">
     <div class="sgsx-field"><label for="ef-name">Name</label><input id="ef-name" name="name" type="text" autocomplete="name" required></div>
     <div class="sgsx-field"><label for="ef-email">Business email</label><input id="ef-email" name="email" type="email" autocomplete="email" required></div>
-    <div class="sgsx-field"><label for="ef-company">Company</label><input id="ef-company" name="company_name" type="text" autocomplete="organization" required></div>
-    <div class="sgsx-field"><label for="ef-website">Website</label><input id="ef-website" name="website" type="text" inputmode="url" autocomplete="url" required></div>
+    <div class="sgsx-field"><label for="ef-company">Company (optional)</label><input id="ef-company" name="company_name" type="text" autocomplete="organization"></div>
+    <div class="sgsx-field"><label for="ef-website">Website (optional)</label><input id="ef-website" name="website" type="text" inputmode="url" autocomplete="url"></div>
     <div class="sgsx-field sgsx-field--full">
-      <label for="ef-phone">Phone</label><input id="ef-phone" name="phone" type="tel" autocomplete="tel" minlength="10" required>
+      <label for="ef-phone">Phone (optional)</label><input id="ef-phone" name="phone" type="tel" autocomplete="tel" minlength="10">
       ${smsChecks}
-      <p class="sgs-note">We call this number about your request.</p>
+      <p class="sgs-note">Leave your number if you'd like us to call you about your request.</p>
     </div>
-    <div class="sgsx-field"><label for="ef-revenue">Annual revenue range</label><select id="ef-revenue" name="revenue_range" required>${options(["Under $500K", "$500K–$1M", "$1M–$5M", "$5M–$10M", "Over $10M"])}</select></div>
-    <div class="sgsx-field"><label for="ef-help">How can we help</label><select id="ef-help" name="help_topic" required>${options(["Growth Leak Score question", "Professional Assessment", "Implementation options", "Partnership", "Something else"])}</select></div>
-    <div class="sgsx-field sgsx-field--full"><label for="ef-constraint">What is your biggest growth constraint right now</label><textarea id="ef-constraint" name="growth_constraint" rows="5" minlength="10" required></textarea></div>
+    <div class="sgsx-field"><label for="ef-revenue">Annual revenue range (optional)</label><select id="ef-revenue" name="revenue_range">${options(["Under $500K", "$500K–$1M", "$1M–$5M", "$5M–$10M", "Over $10M"])}</select></div>
+    <div class="sgsx-field"><label for="ef-help">How can we help (optional)</label><select id="ef-help" name="help_topic">${options(["Growth Leak Score question", "Professional Assessment", "Implementation options", "Partnership", "Something else"])}</select></div>
+    <div class="sgsx-field sgsx-field--full"><label for="ef-constraint">Message</label><textarea id="ef-constraint" name="growth_constraint" rows="5" minlength="10" required></textarea></div>
   </div>
   <div class="sgsx-check"><input id="ef-privacy" name="privacy_consent" type="checkbox" value="yes" required><label for="ef-privacy">I agree to the <a href="/privacy-policy/">Privacy Policy</a></label></div>
   <button type="submit" class="sgs-btn sgs-btn--primary">Send Message</button>
@@ -67,7 +67,7 @@ function message(el){
   phone:"Enter a phone number like 801-555-0123.",
   revenue_range:"Choose your annual revenue range.",
   help_topic:"Choose how we can help.",
-  growth_constraint:"Tell us your biggest growth constraint.",
+  growth_constraint:"Enter your message.",
   privacy_consent:"Please check this box to continue."
  };
  if(v.tooShort)return "Enter at least "+el.minLength+" characters.";
