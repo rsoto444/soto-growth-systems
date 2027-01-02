@@ -72,7 +72,7 @@ const changes: Record<string, Change[]> = {
     }
   ],
   "/book-a-strategy-call/": [
-    {"from": "Use the \"Open Scheduler in a New Tab\" button on this page.", "to": "Use the \"Book a Growth Strategy Call\" button on this page."},
+    {"from": "Use the \"Open Scheduler in a New Tab\" button on this page.", "to": "Use the \"Book a Growth Strategy Call\" button on this page.","all":false},
     {
       "from": "Pick a time on the scheduler.</p>",
       "to": "The scheduling calendar opens in a new tab.</p>",
